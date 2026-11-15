@@ -148,7 +148,6 @@ def load_config():
 
     return cfg
 
-
 def state():
     data = store.load(STATE_PATH, {}) or {}
     data.setdefault("chat_id", "")
