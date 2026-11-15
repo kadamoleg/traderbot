@@ -1,0 +1,12 @@
+.env
+config.json
+data/
+__pycache__/
+*.pyc
+*.log
+bot.log
+.venv/
+venv/
+.idea/
+.vscode/
+*.json.bak

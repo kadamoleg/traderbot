@@ -1,0 +1,314 @@
+{
+  "telegram_token": "",
+  "chat_id": "",
+  "quote": "USDT",
+  "equity_usd": 1000,
+  "risk_pct": 1.0,
+  "min_score": 60,
+  "min_rr": 1.5,
+  "atr_mult": 1.2,
+  "rr": [
+    1.5,
+    2.5
+  ],
+  "max_positions": 5,
+  "daily_time": "09:00",
+  "check_minutes": 30,
+  "news_hours": 24,
+  "news_limit": 6,
+  "workers": 8,
+  "timeframes": {
+    "crypto": {
+      "trend": "1d",
+      "entry": "4h"
+    },
+    "equity": {
+      "trend": "1d",
+      "entry": "1h"
+    }
+  },
+  "universe": {
+    "crypto": [
+      "ACE",
+      "ACH",
+      "AEVO",
+      "ALT",
+      "ANKR",
+      "APE",
+      "API3",
+      "AR",
+      "ARKM",
+      "ATOM",
+      "AUCTION",
+      "BEAMX",
+      "BEL",
+      "BICO",
+      "BIGTIME",
+      "BLUR",
+      "BOME",
+      "BSV",
+      "CAKE",
+      "CATI",
+      "CFX",
+      "CHZ",
+      "CKB",
+      "COMP",
+      "CYBER",
+      "DASH",
+      "DODOX",
+      "DUSK",
+      "DYM",
+      "EDU",
+      "EGLD",
+      "ENA",
+      "ENJ",
+      "ENS",
+      "ETHFI",
+      "FET",
+      "FIL",
+      "GAS",
+      "GMT",
+      "GMX",
+      "GRT",
+      "HBAR",
+      "HMSTR",
+      "ICP",
+      "ID",
+      "ILV",
+      "IMX",
+      "INJ",
+      "IOST",
+      "JASMY",
+      "JOE",
+      "JTO",
+      "LINEA",
+      "LPT",
+      "LQTY",
+      "LSK",
+      "MANA",
+      "MANTA",
+      "MASK",
+      "MAV",
+      "METIS",
+      "MON",
+      "NEO",
+      "ONDO",
+      "ONG",
+      "ORDI",
+      "PENDLE",
+      "PEOPLE",
+      "POLYX",
+      "PYTH",
+      "RATS",
+      "ROSE",
+      "RSR",
+      "RUNE",
+      "SAGA",
+      "SAND",
+      "SEI",
+      "SPELL",
+      "SSV",
+      "STRK",
+      "STX",
+      "TRB",
+      "UMA",
+      "USTC",
+      "VET",
+      "W",
+      "WLD",
+      "WOO",
+      "XAI",
+      "YGG",
+      "ZETA",
+      "ZRX"
+    ],
+    "commodity": {
+      "BZ": [
+        "BZ=F",
+        "Brent"
+      ],
+      "CL": [
+        "CL=F",
+        "WTI"
+      ],
+      "XAU": [
+        "GC=F",
+        "Р·РѕР»РѕС‚Рѕ"
+      ],
+      "COPPER": [
+        "HG=F",
+        "РјРµРґСЊ"
+      ],
+      "XPT": [
+        "PL=F",
+        "РїР»Р°С‚РёРЅР°"
+      ],
+      "XPD": [
+        "PA=F",
+        "РїР°Р»Р»Р°РґРёР№"
+      ]
+    },
+    "etf": [
+      "QQQ",
+      "SPY",
+      "EWY",
+      "EWJ"
+    ],
+    "stock": {
+      "SPCX": [
+        "SPCX",
+        "SPCX"
+      ],
+      "CRCL": [
+        "CRCL",
+        "Circle"
+      ],
+      "MSTR": [
+        "MSTR",
+        "Strategy"
+      ],
+      "MU": [
+        "MU",
+        "Micron"
+      ],
+      "INTC": [
+        "INTC",
+        "Intel"
+      ],
+      "COIN": [
+        "COIN",
+        "Coinbase"
+      ],
+      "HOOD": [
+        "HOOD",
+        "Robinhood"
+      ],
+      "AAOI": [
+        "AAOI",
+        "AAOI"
+      ],
+      "AMZN": [
+        "AMZN",
+        "Amazon"
+      ],
+      "PLTR": [
+        "PLTR",
+        "Palantir"
+      ],
+      "SAMSUNG": [
+        "005930.KS",
+        "Samsung"
+      ],
+      "QCOM": [
+        "QCOM",
+        "Qualcomm"
+      ],
+      "AAPL": [
+        "AAPL",
+        "Apple"
+      ],
+      "SNDK": [
+        "SNDK",
+        "SanDisk"
+      ],
+      "AXTI": [
+        "AXTI",
+        "AXT"
+      ],
+      "SKHYNIX": [
+        "000660.KS",
+        "SK Hynix"
+      ],
+      "TSM": [
+        "TSM",
+        "TSMC"
+      ],
+      "TSLA": [
+        "TSLA",
+        "Tesla"
+      ],
+      "META": [
+        "META",
+        "Meta"
+      ],
+      "LLY": [
+        "LLY",
+        "Eli Lilly"
+      ],
+      "JPM": [
+        "JPM",
+        "JPMorgan"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "CoinDesk",
+      "url": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "name": "Cointelegraph",
+      "url": "https://cointelegraph.com/rss"
+    },
+    {
+      "name": "The Block",
+      "url": "https://www.theblock.co/rss.xml"
+    },
+    {
+      "name": "Decrypt",
+      "url": "https://decrypt.co/feed"
+    },
+    {
+      "name": "The Defiant",
+      "url": "https://thedefiant.io/api/feed"
+    },
+    {
+      "name": "Bitcoin Magazine",
+      "url": "https://bitcoinmagazine.com/.rss/full/"
+    },
+    {
+      "name": "CNBC Markets",
+      "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+    },
+    {
+      "name": "MarketWatch",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+    },
+    {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/rss/news_25.rss"
+    }
+  ],
+  "universe_source": "upscale",
+  "upscale": {
+    "api_key": "",
+    "account_id": ""
+  },
+  "news_per_source": 2,
+  "report": {
+    "show_skipped": false,
+    "show_errors": false,
+    "show_disclaimer": false,
+    "style": "full"
+  },
+  "evening_time": "19:00",
+  "max_per_side": 2,
+  "alert_stop_pct": 0.4,
+  "news_cooldown_minutes": 30,
+  "access": {
+    "enabled": true,
+    "trial_days": 3,
+    "price_usdt": 13,
+    "days": 30,
+    "admin_ids": [
+      "272400255"
+    ]
+  },
+  "payments": {
+    "provider": "cryptobot",
+    "token": "",
+    "testnet": false,
+    "asset": "USDT"
+  },
+  "lang": "ru"
+}
