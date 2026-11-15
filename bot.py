@@ -104,30 +104,48 @@ HELP = """<b>Мультирыночный бот</b>
 
 
 def load_config():
-    """Читает config.json. Битый файл — громкая ошибка, а не тихие значения по умолчанию."""
+    """Читает конфиг: сначала из переменной окружения, потом из файла."""
     cfg = dict(DEFAULTS)
-    path = os.path.abspath(CONFIG_PATH)
-    if os.path.exists(path):
+
+    # 1. Полный конфиг из переменной окружения (для Railway)
+    env_config = os.environ.get("CONFIG_JSON")
+    if env_config:
         try:
-            with open(path, "r", encoding="utf-8-sig") as handle:
-                data = json.load(handle)
+            data = json.loads(env_config)
+            if isinstance(data, dict):
+                cfg.update(data)
+                print("Конфиг загружен из переменной CONFIG_JSON", flush=True)
+            else:
+                raise SystemExit("CONFIG_JSON должен быть JSON-объектом { ... }")
         except json.JSONDecodeError as exc:
-            raise SystemExit(
-                f"config.json не читается как JSON: {exc.msg}\n"
-                f"строка {exc.lineno}, колонка {exc.colno} — проверьте запятые, кавычки и скобки.\n"
-                f"Файл: {path}"
-            )
-        except OSError as exc:
-            raise SystemExit(f"config.json не открывается: {exc}")
-        if not isinstance(data, dict):
-            raise SystemExit("config.json должен содержать объект в фигурных скобках { ... }")
-        cfg.update(data)
+            raise SystemExit(f"CONFIG_JSON не является валидным JSON: {exc}")
+    else:
+        # 2. Обычный файл (локальный запуск)
+        path = os.path.abspath(CONFIG_PATH)
+        if os.path.exists(path):
+            try:
+                with open(path, "r", encoding="utf-8-sig") as handle:
+                    data = json.load(handle)
+            except json.JSONDecodeError as exc:
+                raise SystemExit(
+                    f"config.json не читается как JSON: {exc.msg}\n"
+                    f"строка {exc.lineno}, колонка {exc.colno} — проверьте запятые, кавычки и скобки.\n"
+                    f"Файл: {path}"
+                )
+            except OSError as exc:
+                raise SystemExit(f"config.json не открывается: {exc}")
+            if not isinstance(data, dict):
+                raise SystemExit("config.json должен содержать объект в фигурных скобках { ... }")
+            cfg.update(data)
+
+    # 3. Возможность переопределить токен и chat_id отдельно
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if token:
         cfg["telegram_token"] = token
     chat = os.environ.get("TELEGRAM_CHAT_ID")
     if chat:
         cfg["chat_id"] = chat
+
     return cfg
 
 
